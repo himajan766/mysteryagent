@@ -1,0 +1,11 @@
+[build]
+  publish = "web"
+  functions = "netlify/functions"
+
+# The page holds a visitor's API key in sessionStorage, so it only runs its own scripts and only talks to itself.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    Referrer-Policy = "no-referrer"
+    X-Content-Type-Options = "nosniff"

@@ -1,0 +1,19 @@
+{
+  "name": "mystery-agent",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"netlify/lib/*.test.ts\"",
+    "check": "tsc --noEmit",
+    "dev": "npx netlify-cli dev"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@netlify/functions": "^6.2.0",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
