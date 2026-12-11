@@ -51,19 +51,21 @@ pick from prepared questions instead of typing, and the killer is readable in th
 
 ## Build status
 
-**Built and checked locally, not deployed, nothing committed** (2026-12-09).
+**Live at https://murdermysteryagent.netlify.app** (deployed by Kamala 2026-12-09, from `main`).
+
+- Live check: page, security headers and the demo all work. `CASE_SECRET` set on the site 2026-12-10; the functions read it.
+- Netlify injects a HUD script that the page's CSP blocks. Harmless; nothing visible is lost.
 
 - Functions: `new-case`, `question` (Holmes), `ask`, `accuse`. 21 tests pass, `tsc` clean, `netlify build --offline`
   bundles all four.
 - Front end checked in a browser against a fake model (no API spend): setup, cast preview, greeting, questions,
   Holmes, the counters, strings, wrong and right accusations, loss, reload mid-game, and 390px mobile.
 - Demo case played end to end in a browser (questions, Holmes, wrong and right accusations, back to setup).
-- Not yet tried against the real model. First real run: Kamala plays one game with her own key.
+- **Next: first real game (Kamala, later).** Not yet tried against the real model. Play one game on the live site with her own key and check case building time, answers and any errors.
 
 ## Open questions
 
 - Case generation is one call against Netlify's 60s function limit (fixed, not configurable). It should take well
   under that on Haiku 5.5. If real runs come close, split it into two calls.
-- Where it lives: its own Netlify site on a subdomain of himajanagula.dev, or a path under the portfolio?
 - Delete the app on Streamlit Cloud (Kamala, in its dashboard). It breaks on its next redeploy anyway.
 - The portfolio card (`site/js/data.js`): new link, stack and highlights. Needs her go-ahead to push.
